@@ -1,9 +1,4 @@
-"use client";
-import {handleAdd} from "@/lib/task";
-
 export function addBook() {
-    
-
   return (
     <section className="card">
       {error && <div className="error-banner">{error}</div>}
@@ -18,7 +13,7 @@ export function addBook() {
           disabled={loading}
           maxLength={200}
         />
-        <input 
+        <input
           className="input"
           type="text"
           placeholder="Ajouter un/des auteur(s)..."
@@ -27,7 +22,7 @@ export function addBook() {
           disabled={loading}
           maxLength={200}
         />
-        <input 
+        <input
           className="input"
           type="text"
           placeholder="Ajouter un résumé..."
@@ -40,6 +35,6 @@ export function addBook() {
           {loading ? "Ajout..." : "Ajouter"}
         </button>
       </form>
-  
+    </section>
   );
 }

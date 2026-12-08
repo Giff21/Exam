@@ -23,3 +23,5 @@ export function getDb(): NodePgDatabase<typeof schema> {
   }
   return globalForDb.db;
 }
+
+export const db = drizzle(process.env.DATABASE_URL!);

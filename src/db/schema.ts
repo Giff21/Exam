@@ -1,14 +1,14 @@
 import { pgTable, serial, text, timestamp } from "drizzle-orm/pg-core";
 
-export const tasks = pgTable("tasks", {
+export const books = pgTable("books", {
   id: serial("id").primaryKey(),
   titre: text("title").notNull(),
-  auteur: text("author").notNull(),
-  resume: text("summary").notNull(),
+  auteur: text("author"),
+  resume: text("summary"),
   addedAt: timestamp("created_at", { withTimezone: true })
     .defaultNow()
     .notNull(),
 });
 
-export type Task = typeof tasks.$inferSelect;
-export type NewTask = typeof tasks.$inferInsert;
+export type Book = typeof books.$inferSelect;
+export type NewBook = typeof books.$inferInsert;
