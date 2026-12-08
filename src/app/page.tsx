@@ -5,25 +5,25 @@ import { books } from "@/db/schema";
 export const dynamic = "force-dynamic";
 
 export default async function HomePage() {
-  const version = process.env.APP_VERSION ?? "local-dev";
-  const initialBooks: SerializedTask[] = [];
-  let dbConnected = true;
+  // const version = process.env.APP_VERSION ?? "local-dev";
+  // let initialBooks: SerializedTask[] = [];
+  // let dbConnected = true;
 
-  try {
-    const db = getDb();
-    const rows = await db.select().from(books).orderBy(desc(books.addedAt));
+  // try {
+  //   const db = getDb();
+  //   const rows = await db.select().from(books).orderBy(desc(books.addedAt));
 
-    initialBooks = rows.map((row) => ({
-      id: row.id,
-      title: row.titre,
-      author: row.auteur,
-      summary: row.resume,
-      createdAt: row.addedAt.toISOString(),
-    }));
-  } catch (err) {
-    console.error("Failed to fetch books:", err);
-    dbConnected = false;
-  }
+  //   initialBooks = rows.map((row) => ({
+  //     id: row.id,
+  //     title: row.titre,
+  //     author: row.auteur,
+  //     summary: row.resume,
+  //     createdAt: row.addedAt.toISOString(),
+  //   }));
+  // } catch (err) {
+  //   console.error("Failed to fetch books:", err);
+  //   dbConnected = false;
+  // }
 
   return (
     <div>
@@ -34,13 +34,13 @@ export default async function HomePage() {
             Next.js App Router + PostgreSQL 16 + Drizzle ORM + Docker + GitHub
             Actions
           </p>
-          <div className="badges">
+          {/* <div className="badges">
             <span
               className={`badge ${dbConnected ? "badge-success" : "badge-danger"}`}
             >
               PostgreSQL : {dbConnected ? "Connecté" : "Indisponible"}
             </span>
-          </div>
+          </div> */}
         </header>
         <ul>
           {books.map((book) => (
