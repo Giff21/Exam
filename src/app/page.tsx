@@ -6,14 +6,14 @@ export const dynamic = "force-dynamic";
 
 export default async function HomePage() {
   const version = process.env.APP_VERSION ?? "local-dev";
-  let initialBooks: SerializedTask[] = [];
+  const initialBooks: SerializedTask[] = [];
   let dbConnected = true;
 
   try {
     const db = getDb();
     const rows = await db.select().from(books).orderBy(desc(books.addedAt));
 
-    initialTasks = rows.map((row) => ({
+    initialBooks = rows.map((row) => ({
       id: row.id,
       title: row.titre,
       author: row.auteur,
@@ -21,7 +21,7 @@ export default async function HomePage() {
       createdAt: row.addedAt.toISOString(),
     }));
   } catch (err) {
-    console.error("Failed to fetch tasks:", err);
+    console.error("Failed to fetch books:", err);
     dbConnected = false;
   }
 
