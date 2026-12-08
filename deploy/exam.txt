@@ -3,3 +3,5 @@ faut rm .next parce que sinon il a pas les pages donc :
 rm .next
 npm run build
 '''
+
+quand drizzle-kit faut creer nouveau table
