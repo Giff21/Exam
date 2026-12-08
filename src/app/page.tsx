@@ -1,13 +1,12 @@
 import { desc } from "drizzle-orm";
 import { getDb } from "@/db";
 import { books } from "@/db/schema";
-import { addBook, type SerializedTask } from "@/components/addBook";
 
 export const dynamic = "force-dynamic";
 
 export default async function HomePage() {
   const version = process.env.APP_VERSION ?? "local-dev";
-  let initialTasks: SerializedTask[] = [];
+  let initialBooks: SerializedTask[] = [];
   let dbConnected = true;
 
   try {
@@ -43,7 +42,14 @@ export default async function HomePage() {
             </span>
           </div>
         </header>
-
+        <ul>
+          {books.map((book) => (
+            <li key={book.id}>
+              {book.titre}
+              {book.auteur && ` - ${book.auteur}`}
+            </li>
+          ))}
+        </ul>
         <footer className="footer">
           Endpoint de santé : <code>GET /api/health</code> — Stockage persistant
           via volume Docker <code>pgdata</code>
