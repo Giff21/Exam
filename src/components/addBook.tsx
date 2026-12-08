@@ -1,32 +1,35 @@
-export function addBook() {
+import { AddBook } from "@/lib/task";
+
+export async function addBook() {
   return (
     <section className="card">
-      {error && <div className="error-banner">{error}</div>}
-
-      <form className="form" action={handleAdd}>
+      <form className="form" action={AddBook}>
         <input
-          className="input"
+          className="title-input"
           type="text"
+          name="title"
           placeholder="Ajouter un titre..."
-          value={title}
-          maxLength={200}
+          id="title"
+          maxLength={100}
         />
         <input
-          className="input"
+          className="author-input"
           type="text"
+          name="author"
           placeholder="Ajouter un/des auteur(s)..."
-          value={author}
+          id="author"
           maxLength={200}
         />
         <input
-          className="input"
+          className="summary-input"
           type="text"
+          name="summary"
           placeholder="Ajouter un résumé..."
-          value={summary}
+          id="summary"
           maxLength={1000}
         />
-        <button className="btn btn-primary" type="post" disabled={loading}>
-          {loading ? "Ajout..." : "Ajouter"}
+        <button className="btn btn-primary" type="submit">
+          Ajouter
         </button>
       </form>
     </section>

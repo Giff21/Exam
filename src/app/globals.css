@@ -53,6 +53,47 @@ body {
   font-size: 0.92rem;
 }
 
+.book-add-link {
+  display: inline-block;
+  margin-top: 1rem;
+  text-decoration: none;
+}
+
+.book-list {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+.book-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 1.25rem;
+}
+
+.book-title {
+  color: var(--navy);
+  font-size: 1.15rem;
+}
+
+.book-author {
+  color: var(--muted);
+  margin-top: 0.2rem;
+}
+
+.book-summary {
+  margin-top: 0.75rem;
+  white-space: pre-wrap;
+}
+
+.book-date {
+  color: var(--muted);
+  font-size: 0.82rem;
+  margin-top: 0.85rem;
+}
+
 .badges {
   display: flex;
   flex-wrap: wrap;

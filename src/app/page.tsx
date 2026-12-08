@@ -1,29 +1,11 @@
-import { desc } from "drizzle-orm";
 import { getDb } from "@/db";
-import { books } from "@/db/schema";
+import { getBooks } from "@/lib/task";
 
 export const dynamic = "force-dynamic";
 
 export default async function HomePage() {
-  // const version = process.env.APP_VERSION ?? "local-dev";
-  // let initialBooks: SerializedTask[] = [];
-  // let dbConnected = true;
-
-  // try {
-  //   const db = getDb();
-  //   const rows = await db.select().from(books).orderBy(desc(books.addedAt));
-
-  //   initialBooks = rows.map((row) => ({
-  //     id: row.id,
-  //     title: row.titre,
-  //     author: row.auteur,
-  //     summary: row.resume,
-  //     createdAt: row.addedAt.toISOString(),
-  //   }));
-  // } catch (err) {
-  //   console.error("Failed to fetch books:", err);
-  //   dbConnected = false;
-  // }
+  const db = getDb();
+  const libraryBooks = await getBooks();
 
   return (
     <div>
@@ -31,28 +13,45 @@ export default async function HomePage() {
         <header className="header">
           <h1>Ma Bibliothèque</h1>
           <p className="subtitle">
-            Next.js App Router + PostgreSQL 16 + Drizzle ORM + Docker + GitHub
-            Actions
+            Retrouvez les livres de votre bibliothèque.
           </p>
-          {/* <div className="badges">
-            <span
-              className={`badge ${dbConnected ? "badge-success" : "badge-danger"}`}
-            >
-              PostgreSQL : {dbConnected ? "Connecté" : "Indisponible"}
-            </span>
-          </div> */}
+          <a className="btn btn-primary book-add-link" href="/Books/New">
+            Ajouter un livre
+          </a>
         </header>
-        <ul>
-          {books.map((book) => (
-            <li key={book.id}>
-              {book.titre}
-              {book.auteur && ` - ${book.auteur}`}
-            </li>
-          ))}
-        </ul>
+
+        {libraryBooks.length > 0 ? (
+          <ul className="book-list">
+            {libraryBooks.map((book) => (
+              <li className="book-card" key={book.id}>
+                <article>
+                  <h2 className="book-title">{book.titre}</h2>
+                  {book.auteur && <p className="book-author">{book.auteur}</p>}
+                  {book.resume && <p className="book-summary">{book.resume}</p>}
+                  <p className="book-date">
+                    Ajouté le{" "}
+                    <time dateTime={book.addedAt.toISOString()}>
+                      {new Intl.DateTimeFormat("fr-FR", {
+                        dateStyle: "long",
+                      }).format(book.addedAt)}
+                    </time>
+                  </p>
+                </article>
+              </li>
+            ))}
+          </ul>
+        ) : (
+          <p className="empty">
+            Aucun livre pour le moment. Ajoutez-en un pour commencer votre
+            bibliothèque.
+          </p>
+        )}
+
         <footer className="footer">
-          Endpoint de santé : <code>GET /api/health</code> — Stockage persistant
-          via volume Docker <code>pgdata</code>
+          {libraryBooks.length}{" "}
+          {libraryBooks.length === 1
+            ? "livre enregistré"
+            : "livres enregistrés"}
         </footer>
       </main>
     </div>
