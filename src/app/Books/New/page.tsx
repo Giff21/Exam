@@ -1,16 +1,15 @@
-import { addBook, type SerializedTask } from "@/components/addBook";
-import { getDb } from "@/db";
-import { tasks } from "@/db/schema";
+import { addBook } from "../../../components/addBook";
 
 export default async function New() {
-    return (
-        <div>
-            <main className="container">
+  return (
+    <div>
+      <main className="container">
         <header className="header">
-             <h1>Ajouter un livre</h1>
+          <h1>Ajouter un livre</h1>
         </header>
 
-        <addBook />
-        </div>
-    );
+        {await addBook()}
+      </main>
+    </div>
+  );
 }

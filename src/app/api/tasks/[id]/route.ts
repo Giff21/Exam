@@ -1,11 +1,11 @@
 import { NextResponse } from "next/server";
 import { eq } from "drizzle-orm";
 import { getDb } from "@/db";
-import { tasks } from "@/db/schema";
+import { books } from "@/db/schema";
 
 export async function PATCH(
   request: Request,
-  context: { params: Promise<{ id: string }> }
+  context: { params: Promise<{ id: string }> },
 ) {
   try {
     const { id } = await context.params;
@@ -18,15 +18,15 @@ export async function PATCH(
     if (typeof body.completed !== "boolean") {
       return NextResponse.json(
         { error: "completed must be a boolean" },
-        { status: 400 }
+        { status: 400 },
       );
     }
 
     const db = getDb();
     const [updated] = await db
-      .update(tasks)
+      .update(books)
       .set({ completed: body.completed })
-      .where(eq(tasks.id, taskId))
+      .where(eq(books.id, taskId))
       .returning();
 
     if (!updated) {
@@ -37,15 +37,15 @@ export async function PATCH(
   } catch (err) {
     console.error("PATCH /api/tasks/[id] error:", err);
     return NextResponse.json(
-      { error: "Failed to update task" },
-      { status: 500 }
+      { error: "Failed to update book" },
+      { status: 500 },
     );
   }
 }
 
 export async function DELETE(
   _request: Request,
-  context: { params: Promise<{ id: string }> }
+  context: { params: Promise<{ id: string }> },
 ) {
   try {
     const { id } = await context.params;
@@ -56,8 +56,8 @@ export async function DELETE(
 
     const db = getDb();
     const [deleted] = await db
-      .delete(tasks)
-      .where(eq(tasks.id, taskId))
+      .delete(books)
+      .where(eq(books.id, taskId))
       .returning();
 
     if (!deleted) {
@@ -69,7 +69,7 @@ export async function DELETE(
     console.error("DELETE /api/tasks/[id] error:", err);
     return NextResponse.json(
       { error: "Failed to delete task" },
-      { status: 500 }
+      { status: 500 },
     );
   }
 }

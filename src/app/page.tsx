@@ -1,7 +1,7 @@
 import { desc } from "drizzle-orm";
 import { getDb } from "@/db";
-import { tasks } from "@/db/schema";
-import { TaskBoard, type SerializedTask } from "@/components/TaskBoard";
+import { books } from "@/db/schema";
+import { addBook, type SerializedTask } from "@/components/addBook";
 
 export const dynamic = "force-dynamic";
 
@@ -12,13 +12,14 @@ export default async function HomePage() {
 
   try {
     const db = getDb();
-    const rows = await db.select().from(tasks).orderBy(desc(tasks.createdAt));
+    const rows = await db.select().from(books).orderBy(desc(books.addedAt));
 
     initialTasks = rows.map((row) => ({
       id: row.id,
-      title: row.title,
-      completed: row.completed,
-      createdAt: row.createdAt.toISOString(),
+      title: row.titre,
+      author: row.auteur,
+      summary: row.resume,
+      createdAt: row.addedAt.toISOString(),
     }));
   } catch (err) {
     console.error("Failed to fetch tasks:", err);
@@ -29,7 +30,7 @@ export default async function HomePage() {
     <div>
       <main className="container">
         <header className="header">
-          <h1>ECAM CI/CD Demo — TaskBoard</h1>
+          <h1>Ma Bibliothèque</h1>
           <p className="subtitle">
             Next.js App Router + PostgreSQL 16 + Drizzle ORM + Docker + GitHub
             Actions
@@ -42,8 +43,6 @@ export default async function HomePage() {
             </span>
           </div>
         </header>
-
-        <TaskBoard initialTasks={initialTasks} />
 
         <footer className="footer">
           Endpoint de santé : <code>GET /api/health</code> — Stockage persistant
